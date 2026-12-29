@@ -58,8 +58,7 @@ L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
 new ResizeObserver(() => map.invalidateSize()).observe(mapBox);
 function render(spots) {
   mapBox.hidden = !spots.length;
-  where.textContent =
-    spots.map((s) => s.text).join(" ／ ") || "場所を特定できませんでした";
+  where.textContent = spots.map((s) => s.text).join(" ／ ");
   if (!spots.length) return;
   map.invalidateSize();
   markers.clearLayers();
@@ -88,7 +87,7 @@ function render(spots) {
   }
   map.fitBounds(bounds, { padding: [24, 24], maxZoom: 17, animate: false });
 }
-const worker = new Worker("./worker.js");
+const worker = new Worker("./worker.js?v=2");
 worker.onerror = () =>
   (error.textContent = "解析プログラムを読み込めませんでした。");
 worker.onmessage = ({ data: { id, result, spots, message } }) => {
