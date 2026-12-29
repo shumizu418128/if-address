@@ -457,7 +457,7 @@ function townArea(towns, all, text) {
     xs: towns.map((t) => t.x),
     ys: towns.map((t) => t.y),
     r,
-    dashed: true,
+    representative: true,
     box: join(towns.map((t) => [t.x - r, t.y - r, t.x + r, t.y + r])),
     text,
   };
@@ -602,10 +602,10 @@ self.onmessage = async ({ data: { id, typed } }) => {
     const spots = await findSpots(result, typed);
     postMessage({
       id,
-      spots: spots.map(({ box, text, pin, unsure }) => ({
+      spots: spots.map(({ box, text, pin, unsure, representative }) => ({
         box,
         pin,
-        text: pin && !unsure ? text : text + "エリア",
+        text: representative ? text + " の代表地点" : pin ? text + (unsure ? "（代表地点）" : "") : text + "エリア",
       })),
     });
   } catch (e) {
