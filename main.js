@@ -107,15 +107,16 @@ worker.onmessage = ({ data: { id, result, spots, message } }) => {
     where.textContent = "位置を確認中…";
   } else render(spots);
 };
-let timer;
-function run() {
-  const id = ++latest,
-    typed = q.value.trim();
-  clearTimeout(timer);
+let lastInput;
+function run(force = false) {
+  const typed = q.value.trim();
+  if (!force && typed === lastInput) return;
+  lastInput = typed;
+  const id = ++latest;
   place.hidden = mapBox.hidden = true;
   out.replaceChildren();
   error.textContent = "";
-  if (typed) timer = setTimeout(() => worker.postMessage({ id, typed }), 250);
+  if (typed) worker.postMessage({ id, typed });
 }
 const picker = document.querySelector("#samples");
 picker.append(...samples.map((s) => new Option(s, s)));
@@ -124,9 +125,13 @@ picker.onchange = () => {
   picker.value = "";
   run();
 };
-q.oninput = (e) => {
-  if (!e.isComposing) run();
-};
-q.oncompositionend = run;
+// IME の変換途中も解析し、確定時に同じ値が届いたら重複を省く。
+for (const event of ["input", "compositionend", "change", "keyup"]) {
+  q.addEventListener(event, () => run());
+}
+q.addEventListener("keydown", (event) => {
+  if (event.key === "Enter" && !event.repeat) run(true);
+});
+window.addEventListener("pageshow", () => run());
 q.value = samples[6];
 run();
