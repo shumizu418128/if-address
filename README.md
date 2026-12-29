@@ -4,7 +4,7 @@
 
 ## 開発
 
-Node.js 22.12 以上と pnpm 10.28.2 を推奨します。
+Node.js 26.15.1（LTS）と pnpm 12.31.0 を使用します。pnpm は初回インストール時に指定の Node.js を取得します。Corepack を使う場合は 0.37.0 を推奨します。
 
 ~~~sh
 pnpm install --frozen-lockfile
