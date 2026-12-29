@@ -87,7 +87,7 @@ function render(spots) {
   }
   map.fitBounds(bounds, { padding: [24, 24], maxZoom: 17, animate: false });
 }
-const worker = new Worker("./worker.js?v=2");
+const worker = new Worker("./worker.js?v=3");
 worker.onerror = () =>
   (error.textContent = "解析プログラムを読み込めませんでした。");
 worker.onmessage = ({ data: { id, result, spots, message } }) => {
