@@ -440,7 +440,7 @@ function townArea(towns, all, text) {
       ys,
       r,
       box: [box[0] - r, box[1] - r, box[2] + r, box[3] + r],
-      text: text + " のだいたいの範囲",
+      text,
     };
   }
   const { x, y } = towns[0];
@@ -459,7 +459,7 @@ function townArea(towns, all, text) {
     r,
     dashed: true,
     box: join(towns.map((t) => [t.x - r, t.y - r, t.x + r, t.y + r])),
-    text: text + " の代表地点",
+    text,
   };
 }
 
@@ -510,27 +510,24 @@ async function locate(r) {
         y: p.y,
         box: [p.x, p.y, p.x, p.y],
         town: p.town,
-        text:
-          city + p.t.name + " " + p.label + (p.unsure ? "（代表地点）" : ""),
+        text: city + p.t.name + " " + p.label,
       };
   }
   if (towns) {
     const names = town ? [town] : (r["町域の候補"] ?? "").split("、");
-    const label =
-      city + (town || "の候補の町") + (r["番地"] ? "（番地は特定できず）" : "");
+    const label = city + town;
 
     const hits = [...new Set(names.flatMap((n) => townsNamed(towns, n)))];
 
     if (hits.length) return { named: true, ...townArea(hits, towns, label) };
   }
-  const lost = town ? "（町の場所は特定できず）" : "";
   if (whole.length)
     return {
       shapes: whole,
       box: mainBox(mainland),
-      text: city + " のエリア" + lost,
+      text: city,
     };
-  return towns?.length ? townArea(towns, [], city + lost) : null;
+  return towns?.length ? townArea(towns, [], city) : null;
 }
 async function findSpots(data, typed) {
   const readings = [data, data["別の読み方"]].filter(Boolean),
@@ -605,7 +602,11 @@ self.onmessage = async ({ data: { id, typed } }) => {
     const spots = await findSpots(result, typed);
     postMessage({
       id,
-      spots: spots.map(({ box, text, pin }) => ({ box, text, pin })),
+      spots: spots.map(({ box, text, pin, unsure }) => ({
+        box,
+        pin,
+        text: pin && !unsure ? text : text + "エリア",
+      })),
     });
   } catch (e) {
     console.error(e);
