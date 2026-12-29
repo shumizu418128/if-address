@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ja">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>気合い住所パーサー</title>
+  <link rel="stylesheet" href="./style.css" />
+  <h1>気合い住所パーサー</h1>
+  <p>約27万個のif文と気合いで、日本の住所と郵便番号を分解します</p>
+  <label for="q">住所・郵便番号</label>
+  <input id="q" maxlength="200" autocomplete="off" autofocus />
+  <select id="samples" aria-label="入力例">
+    <option value="">入力例から選ぶ</option>
+  </select>
+  <div id="error" role="alert"></div>
+  <div id="result">
+    <div id="out"></div>
+    <section id="place" hidden>
+      <p id="where" role="status"></p>
+      <div id="mapBox">
+        <div id="map" aria-label="地図"></div>
+        <small id="tiles" role="status"></small>
+      </div>
+    </section>
+  </div>
+  <script type="module" src="./main.js"></script>
+</html>

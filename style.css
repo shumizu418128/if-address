@@ -1,0 +1,136 @@
+:root {
+  color-scheme: light dark;
+  --line: #ccc;
+  --sub: #666;
+  --bad: #b00020;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --line: #444;
+    --sub: #aaa;
+    --bad: #ff8a8a;
+  }
+}
+body {
+  font:
+    18px/1.6 "Hiragino Sans",
+    "Noto Sans JP",
+    sans-serif;
+  max-width: 1200px;
+  margin: 48px auto;
+  padding: 0 20px;
+}
+h1 {
+  font-size: 32px;
+  margin: 0;
+}
+p {
+  color: var(--sub);
+  margin: 4px 0 24px;
+}
+#q {
+  box-sizing: border-box;
+  width: 100%;
+  font: inherit;
+  font-size: 24px;
+  padding: 14px;
+  border: 2px solid var(--line);
+  border-radius: 8px;
+}
+select {
+  font: inherit;
+  font-size: 16px;
+  max-width: 100%;
+  margin: 14px 0 28px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: Canvas;
+  color: inherit;
+  cursor: pointer;
+}
+#out {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+}
+h2 {
+  font-size: 20px;
+  margin: 0;
+}
+dl {
+  display: grid;
+  align-content: start;
+  grid-template-columns: 7em 1fr;
+  margin: 0;
+}
+dt,
+dd {
+  margin: 0;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+dt {
+  color: var(--sub);
+}
+dd {
+  font-size: 24px;
+  font-weight: 600;
+  min-height: 1.6em;
+  overflow-wrap: anywhere;
+}
+dd.note {
+  font-size: 16px;
+  font-weight: 400;
+  max-height: 8em;
+  overflow-y: auto;
+}
+#result {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+}
+#place {
+  position: sticky;
+  top: 16px;
+}
+@media (max-width: 760px) {
+  #result,
+  #result:has(#place[hidden]) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #place {
+    position: static;
+  }
+}
+#mapBox {
+  position: relative;
+}
+#map {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 380px;
+  margin-top: 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  cursor: grab;
+  touch-action: none;
+}
+#where {
+  margin: 0 0 8px;
+  font-size: 16px;
+  min-height: 1.6em;
+  color: inherit;
+}
+#error {
+  color: var(--bad);
+  min-height: 1.6em;
+}
+#error:empty {
+  display: none;
+}
+#result:has(#place[hidden]) {
+  grid-template-columns: minmax(0, 1fr);
+}
