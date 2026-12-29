@@ -4,15 +4,15 @@
 
 ## 開発
 
-Node.js 22.12 以上を推奨します。
+Node.js 22.12 以上と pnpm 10.28.2 を推奨します。
 
 ~~~sh
-npm ci
-npm run dev
+pnpm install --frozen-lockfile
+pnpm dev
 ~~~
 
-- npm test で住所・郵便番号と位置照合のテストを実行します。
-- npm run build で生成した dist/ を静的ホスティングに配置できます。npm run preview で配信内容を確認できます。
+- pnpm test で住所・郵便番号と位置照合のテストを実行します。
+- pnpm build で生成した dist/ を静的ホスティングに配置できます。pnpm preview で配信内容を確認できます。
 - HTTP(S) で開いてください。初回の転送量を抑えるため、配信側で JavaScript の gzip または Brotli 圧縮を推奨します。
 
 ## 仕組み
